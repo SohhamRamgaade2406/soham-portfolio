@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ashes of the Fallen Oath</title>
+<link rel="stylesheet" href="assets/css/fonts.css"><link rel="stylesheet" href="assets/css/gdd.css"><link rel="stylesheet" href="assets/css/upgrade.css">
+<style>
+:root{--ob:#07080d;--st:#8a8892;--bl:#b3202a;--ca:#ff9a45;--iv:#e6dccb;--ui:'Barlow Condensed',Arial,sans-serif;--se:'Cinzel',Georgia,serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ob:#07080d}}:root[data-theme="dark"]{--ob:#07080d}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;background:var(--ob);color:var(--iv);font:500 18px var(--ui);overflow:hidden;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10}
+#load{background:#07080d;z-index:30;gap:22px}.sig{width:70px;height:70px;border:1px solid var(--bl);border-radius:50%;box-shadow:0 0 30px #b3202a88,inset 0 0 20px #b3202a55;animation:sp 3s linear infinite;position:relative}.sig:after{content:"";position:absolute;inset:14px;border:1px solid var(--ca);transform:rotate(45deg)}
+@keyframes sp{to{transform:rotate(360deg)}}
+#lt{letter-spacing:.4em;text-transform:uppercase;font-size:.8rem;color:var(--st)}.bar{width:240px;height:2px;background:#ffffff18}.bar i{display:block;height:100%;width:0;background:var(--bl);box-shadow:0 0 8px var(--bl);transition:width .3s}
+#intro{background:radial-gradient(ellipse at 50% 50%,#0000 30%,#07080dd9 100%);z-index:5;gap:10px}
+.t1{font:600 .95rem var(--se);letter-spacing:.7em;color:var(--bl);opacity:0;animation:fi 2s 1s forwards}
+#intro h1{font:400 clamp(2.2rem,8vw,6rem)/1.05 var(--se);letter-spacing:.14em;text-indent:.14em;opacity:0;filter:blur(14px);animation:rv 2.6s 2s forwards;text-shadow:0 0 50px #b3202a99}
+.t3{letter-spacing:.55em;text-transform:uppercase;font-size:.85rem;color:var(--st);opacity:0;animation:fi 2s 3.6s forwards}
+.btns{display:flex;gap:18px;margin-top:5vh;opacity:0;animation:fi 1.6s 4.6s forwards;flex-wrap:wrap;justify-content:center}
+.sk .t1,.sk h1,.sk .t3,.sk .btns{animation-duration:.01s;animation-delay:0s}
+@keyframes fi{to{opacity:1}}@keyframes rv{to{opacity:1;filter:none}}
+button{font:600 .95rem var(--ui);letter-spacing:.35em;text-transform:uppercase;color:var(--iv);background:#b3202a2e;border:1px solid var(--bl);padding:15px 32px;cursor:pointer;transition:.25s}
+button:hover{background:var(--bl);box-shadow:0 0 28px #b3202a99}button.alt{background:#0006;border-color:#8a889288}button.alt:hover{background:#ffffff20;box-shadow:none}
+.skip{position:absolute;bottom:3vh;font-size:.7rem;letter-spacing:.3em;color:#8a889288;text-transform:uppercase}
+#hud>*{position:fixed;pointer-events:none}
+#obj{left:32px;top:calc(26px + env(safe-area-inset-top,0px));border-left:2px solid var(--bl);padding-left:14px}#obj small,#lvl small{display:block;font-size:.65rem;letter-spacing:.4em;color:var(--st)}#obj b{font-weight:500;letter-spacing:.12em;font-size:1.05rem}
+#lvl{right:32px;top:calc(26px + env(safe-area-inset-top,0px));text-align:right;font:400 .95rem var(--se);letter-spacing:.2em}
+#cross{left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#e6dccbaa;box-shadow:0 0 6px #000}
+#prompt{left:50%;bottom:22vh;transform:translateX(-50%);padding:9px 22px;background:#07080dcc;border:1px solid #ff9a4566;letter-spacing:.2em;font-size:.95rem;text-transform:uppercase}#prompt kbd{color:var(--ca);border:1px solid var(--ca);padding:0 7px;margin-right:10px}
+#toast{left:50%;top:18vh;transform:translateX(-50%);font:400 1.5rem var(--se);letter-spacing:.35em;text-indent:.35em;text-align:center;opacity:0;transition:opacity .8s;text-shadow:0 0 20px #b3202a}#toast small{display:block;font:500 .75rem var(--ui);letter-spacing:.5em;color:var(--ca);margin-top:6px}#toast.on{opacity:1}
+#ctrl{left:32px;bottom:calc(22px + env(safe-area-inset-bottom,0px));font-size:.72rem;letter-spacing:.18em;color:#8a8892cc;text-transform:uppercase;line-height:1.9;max-width:60vw}#ctrl b{color:var(--iv);font-weight:500}
+#map{right:32px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:260px;height:70px;border:1px solid #ffffff22;background:#07080daa}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#0000 55%,#000a 100%);z-index:2}
+body.nohud #hud,body.nohud #tour .lab{display:none}
+#tour{position:fixed;inset:0;pointer-events:none;z-index:6}
+.lab{position:absolute;left:6vw;bottom:12vh;animation:fi .01s forwards;opacity:0}.lab.go{animation:lb 1.4s forwards}@keyframes lb{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lab small{letter-spacing:.5em;color:var(--bl);font-size:.8rem}.lab h2{font:400 clamp(1.8rem,5vw,3.6rem) var(--se);letter-spacing:.12em;margin:4px 0}.lab p{color:var(--st);letter-spacing:.2em;text-transform:uppercase;font-size:.85rem}
+#tour .top{position:absolute;right:32px;top:calc(24px + env(safe-area-inset-top,0px));font-size:.7rem;letter-spacing:.3em;color:#8a8892aa;text-transform:uppercase}
+#end{pointer-events:auto;position:absolute;right:6vw;bottom:12vh;display:flex;flex-direction:column;gap:12px}
+#panel{background:#07080d99;z-index:8}#panel .box{max-width:520px;padding:38px 44px;background:#0b0c12f2;border:1px solid #ffffff1c;border-top:2px solid var(--bl);text-align:left;box-shadow:0 0 80px #000}
+#panel small{letter-spacing:.5em;color:var(--ca);font-size:.7rem}#panel h3{font:400 1.7rem var(--se);letter-spacing:.1em;margin:8px 0 14px}#panel p{line-height:1.5;color:#c9bfae;font-size:1.1rem;font-weight:400}#panel em{display:block;margin-top:20px;font-size:.7rem;letter-spacing:.3em;color:var(--st);font-style:normal}
+#pause{background:#07080dcc;z-index:9;gap:14px}#pause h2{font:400 2.2rem var(--se);letter-spacing:.3em;margin-bottom:14px}#pause button{width:280px}
+#err{position:fixed;left:0;right:0;top:0;padding:10px;background:#b3202a;z-index:50;font-size:.9rem}
+@media(max-width:700px){#map,#ctrl{display:none}}
+</style></head><body>
+<canvas id="cv"></canvas><div id="vig"></div>
+<div id="load" class="ov"><div class="sig"></div><div id="lt">Raising the gate</div><div class="bar"><i id="lb"></i></div></div>
+<div id="intro" class="ov" hidden><div class="t1">Ashes of the Fallen Oath</div><h1>Enter the Fallen Gate</h1><div class="t3">Dark Fantasy Soulslike · Browser Prototype</div>
+<div class="btns"><button id="bPlay">Play Game</button><button id="bGdd" class="alt">GDD · Jury Presentation</button><button id="bLv" class="alt">Level Select</button><button id="bTour" class="alt">Cinematic Flythrough</button></div><div class="skip">Click anywhere to skip the intro</div></div>
+<div id="hud" hidden><div id="obj"><small>Objective</small><b id="ot"></b></div><div id="lvl"><small id="lvs">Level 01</small><span id="lvn">Fallen Gate</span><em id="lvt"></em></div><div id="bars"><small>Stamina</small><div class="sbar"><i id="stf"></i></div></div><div id="cross"></div><div id="prompt" hidden><kbd>E</kbd><span id="pt"></span></div><div id="toast"></div>
+<div id="ctrl"><b>WASD</b> Move · <b>Mouse</b> Camera · <b>Shift</b> Sprint · <b>Space</b> Jump · <b>E</b> Interact · <b>R</b> Checkpoint · <b>C</b> Cinematic · <b>P</b> Photo · <b>M</b> Map · <b>Esc</b> Pause</div><canvas id="map" width="520" height="140"></canvas></div>
+<div id="tour" hidden><div class="lab" id="lab"><small id="ls"></small><h2 id="lh"></h2><p id="lp"></p></div><div class="top" id="tp">Jury presentation · Esc to exit · H hide labels · K capture</div>
+<div id="end" hidden><button id="bRe">Replay presentation</button><button id="bEn" class="alt">Walk the environment</button></div></div>
+<div id="panel" class="ov" hidden><div class="box"><small id="pk"></small><h3 id="ph"></h3><p id="pb"></p><em>Press E to continue</em></div></div>
+<div id="pause" class="ov" hidden><h2>Paused</h2><button id="bRes">Resume</button><button id="bRst" class="alt">Restart level</button><button id="bCtl" class="alt">Controls</button><button id="bLv2" class="alt">Level select</button><button id="bQ" class="alt">Quality: High</button><button id="bMenu" class="alt">Main menu</button></div>
+<div id="lvsel" class="ov sheet" hidden><h2>Level Select</h2><p class="sub">Jump to any area of the playable prototype. Maps are the design reference; the status tag says what is built.</p><div id="lvcards"></div><button id="bLvX" class="alt">Back</button></div>
+<div id="ctlp" class="ov sheet" hidden><h2>Controls</h2><table class="ct"><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move (relative to camera)</td></tr><tr><td><kbd>Mouse</kbd></td><td>Rotate camera (click the game to capture the pointer)</td></tr><tr><td><kbd>Shift</kbd></td><td>Sprint (uses stamina)</td></tr><tr><td><kbd>Space</kbd></td><td>Jump (small stamina cost)</td></tr><tr><td><kbd>E</kbd></td><td>Interact / continue</td></tr><tr><td><kbd>R</kbd></td><td>Return to last checkpoint</td></tr><tr><td><kbd>C</kbd> <kbd>P</kbd> <kbd>M</kbd></td><td>Cinematic camera · Photo mode · Minimap</td></tr><tr><td><kbd>Esc</kbd></td><td>Pause / resume</td></tr></table><button id="bCtlX" class="alt">Back</button></div>
+<div id="gdd" hidden></div>
+<noscript><p style="padding:40px">This game needs JavaScript and WebGL.</p></noscript>
+<script src="assets/js/vendor.js"></script>
+<script src="assets/js/hero-data.js"></script>
+<script src="assets/js/anim-data.js"></script>
+<script src="assets/js/anim-controller.js"></script>
+<script src="assets/js/levels-data.js"></script>
+<script src="assets/js/game.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/upgrade.js"></script>
+<script src="assets/js/gdd.js"></script>
+</body></html>

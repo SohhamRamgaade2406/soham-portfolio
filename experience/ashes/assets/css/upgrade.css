@@ -1,0 +1,66 @@
+/* ASHES OF THE FALLEN OATH - upgrade UI layer (audio, camera, settings, controller focus) */
+/* smoother menu / overlay transitions */
+.ov:not(#load):not(#intro):not(.sheet){animation:ovin .35s ease both}
+.sheet{animation:ovin .35s ease both}
+@keyframes ovin{from{opacity:0}to{opacity:1}}
+button{transition:background .25s,box-shadow .25s,transform .15s,border-color .25s}
+button:active{transform:translateY(1px) scale(.985)}
+button:focus-visible,input[type=range]:focus-visible{outline:1px solid var(--ca);outline-offset:3px;box-shadow:0 0 24px #ff9a4566}
+button:focus{outline:none}button:focus-visible{background:#b3202a66}
+#pause{backdrop-filter:blur(7px) saturate(.8);-webkit-backdrop-filter:blur(7px) saturate(.8);overflow:auto;justify-content:flex-start;padding:5vh 0}
+#pause .pwrap{margin:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+#pause .pwrap h2{margin-bottom:8px}
+.pset{width:min(420px,88vw);display:flex;flex-direction:column;gap:10px;margin:12px 0 4px;padding:18px 22px 20px;background:#0b0c12cc;border:1px solid #ffffff18;border-top:2px solid var(--bl);align-items:center}
+.pset h3{align-self:stretch;font:600 .62rem var(--ui);letter-spacing:.5em;color:var(--ca);text-transform:uppercase;text-align:left;margin-top:4px;padding-bottom:6px;border-bottom:1px solid #ffffff12}
+.pset label{align-self:stretch;display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:#c9bfae;text-align:left}
+.pset button{width:100%!important;padding:10px 16px;font-size:.78rem;letter-spacing:.25em}
+/* sliders */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:18px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--bl),#ffffff2a);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:#ffffff2a;border-radius:2px}
+input[type=range]::-moz-range-progress{height:3px;background:var(--bl)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;background:var(--iv);border:1px solid var(--bl);transform:rotate(45deg);box-shadow:0 0 10px #b3202a}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;background:var(--iv);border:1px solid var(--bl);border-radius:0;transform:rotate(45deg)}
+/* audio widget (top right, under the level title) */
+#aud{position:fixed;right:32px;top:calc(104px + env(safe-area-inset-top,0px));z-index:40;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;background:#07080d99;border:1px solid #ffffff1a;opacity:.55;transition:opacity .3s,width .3s}
+#aud:hover,#aud:focus-within{opacity:1}
+#aud button{padding:6px 8px;letter-spacing:0;border-color:transparent;background:transparent;color:var(--iv);line-height:0}
+#aud button:hover{background:#ffffff14;box-shadow:none}
+#aud svg .x{display:none}#aud button.off svg .x{display:block;stroke:var(--bl)}#aud button.off svg .w1,#aud button.off svg .w2{display:none}
+#aud input{width:0;opacity:0;transition:width .3s,opacity .3s}
+#aud:hover input,#aud:focus-within input{width:90px;opacity:1}
+body.gdd-on #aud,body.nohud #aud{display:none}
+body[data-mode=tour] #aud{top:calc(56px + env(safe-area-inset-top,0px))}
+/* camera indicator */
+#camind{left:50%;bottom:calc(5.5vh + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:#8a8892aa;transition:color .4s}
+#camind b{font-weight:500}#camind kbd{margin:0;font-size:.62rem;padding:0 6px;border-color:#ff9a4577;color:#ff9a45bb}
+#camind.flash{animation:cflash 2.4s ease both}
+@keyframes cflash{0%{color:var(--ca);text-shadow:0 0 22px #ff9a45;letter-spacing:.7em;opacity:0}12%{opacity:1}100%{color:#8a8892aa;text-shadow:none;letter-spacing:.4em}}
+/* crosshair: ring in first person */
+#cross{transition:all .35s}
+body.fpp #cross{width:22px;height:22px;margin:-11px;background:transparent;border:1px solid #e6dccb88;box-shadow:0 0 8px #000a}
+body.fpp #cross:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;margin:-1px;background:#ff9a45;border-radius:50%}
+/* HUD polish */
+#obj{background:linear-gradient(90deg,#07080d99,#0000);padding:6px 36px 6px 14px}
+#prompt{animation:ppulse 2.4s ease-in-out infinite;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@keyframes ppulse{50%{border-color:#ff9a45aa;box-shadow:0 0 22px #ff9a4533}}
+#toast{text-shadow:0 0 26px #b3202a,0 2px 14px #000}
+.sbar{transition:opacity .4s}.sbar i{transition:width .08s linear}
+.intro-fade{animation:fi 1s both}
+#intro .hint{position:absolute;bottom:calc(3vh + 22px);font-size:.66rem;letter-spacing:.3em;color:#8a8892aa;text-transform:uppercase;opacity:0;animation:fi 2s 5.2s forwards}
+#intro .hint b{color:var(--ca);font-weight:500}
+.sk .hint{animation-duration:.01s;animation-delay:0s}
+body.padmode #ctrl{max-width:78vw}
+.ct td:first-child{white-space:nowrap}
+@media(max-width:700px){#aud{top:auto;bottom:12px;right:12px}.pset label{grid-template-columns:100px 1fr}}
+@media (prefers-reduced-motion:reduce){.ov,.sheet,#camind.flash,#prompt{animation:none!important}}
+/* pause menu: two columns on wide screens, HUD extras hidden while paused */
+@media(min-width:900px) and (min-height:560px){
+ #pause .pwrap{display:grid;grid-template-columns:280px min(440px,42vw);gap:12px 44px;align-items:start;justify-items:stretch}
+ #pause .pwrap h2{grid-column:1/-1;text-align:center}
+ #pause .pwrap>button{grid-column:1;width:100%}
+ #pause .pwrap .pset{grid-column:2;grid-row:2/8;margin:0;width:auto}
+}
+.pset{background:#0b0c12e6}
+body[data-mode=pause] #camind,body[data-mode=pause] #map,body[data-mode=pause] #ctrl{opacity:0;transition:opacity .2s}
+body[data-mode=pause] #aud{display:none}
